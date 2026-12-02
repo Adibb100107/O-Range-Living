@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O’Range Living — Platform Kontrakan Rumah Tahunan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-stone-50 text-stone-800 font-sans antialiased">
+    <!-- NAVBAR -->
+    <header
+      class="bg-emerald-950 text-white shadow-lg sticky top-0 z-40 border-b border-emerald-800/60"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row justify-between items-center gap-3"
+      >
+        <!-- Brand Logo Kecil -->
+        <div
+          onclick="switchTab('explore')"
+          class="flex items-center gap-3 cursor-pointer"
+        >
+          <div
+            class="w-10 h-10 rounded-xl bg-white/10 border border-amber-400/40 p-1.5 flex items-center justify-center shadow"
+          >
+            <svg
+              viewBox="0 0 120 120"
+              class="w-full h-full"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="60" cy="54" r="24" fill="#F97316" />
+              <path
+                d="M20 62L60 26L100 62"
+                stroke="#FFFFFF"
+                stroke-width="7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M35 65V94H85V65"
+                stroke="#FFFFFF"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight leading-none">
+              <span class="text-amber-400">O’Range</span>
+              <span class="font-light text-white">Living</span>
+            </h1>
+            <p class="text-[11px] text-emerald-200/80 mt-0.5">
+              Kontrakan Rumah Fleksibel Multi-Tahun
+            </p>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+          <button
+            onclick="switchTab('explore')"
+            id="tab-explore"
+            class="tab-btn bg-orange-500 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition"
+          >
+            Cari Hunian
+          </button>
+          <button
+            onclick="switchTab('favorites')"
+            id="tab-favorites"
+            class="tab-btn hover:bg-emerald-900 text-emerald-100 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition"
+          >
+            Favorit (<span id="favCount">0</span>)
+          </button>
+          <button
+            onclick="switchTab('register')"
+            id="tab-register"
+            class="tab-btn hover:bg-emerald-900 text-emerald-100 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition"
+          >
+            + Jadikan Kontrakan
+          </button>
+          <button
+            onclick="switchTab('bookings')"
+            id="tab-bookings"
+            class="tab-btn hover:bg-emerald-900 text-emerald-100 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition"
+          >
+            Riwayat Kontrak
+          </button>
+          <button
+            onclick="switchTab('reports')"
+            id="tab-reports"
+            class="tab-btn hover:bg-emerald-900 text-amber-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition"
+          >
+            Lapor Kendala (<span id="reportBadge">0</span>)
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <!-- TAB 1: CARI HUNIAN & HERO LOGO UTAMA -->
+      <section id="view-explore">
+        <div
+          class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-stone-900 rounded-3xl p-8 md:p-12 mb-8 text-center shadow-xl border border-emerald-800/60"
+        >
+          <div
+            class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"
+          ></div>
+
+          <div class="relative z-10 flex flex-col items-center">
+            <div
+              class="w-24 h-24 md:w-28 md:h-28 mb-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/15 p-3 shadow-lg flex items-center justify-center transition-transform duration-300 hover:scale-105"
+            >
+              <svg
+                viewBox="0 0 120 120"
+                class="w-full h-full"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="orangeSun"
+                    x1="20"
+                    y1="20"
+                    x2="100"
+                    y2="100"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0%" stop-color="#FBBF24" />
+                    <stop offset="55%" stop-color="#F97316" />
+                    <stop offset="100%" stop-color="#EA580C" />
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="54" r="24" fill="url(#orangeSun)" />
+                <path
+                  d="M20 62L60 26L100 62"
+                  stroke="#FFFFFF"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M33 67L60 43L87 67"
+                  stroke="#FDE68A"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M35 65V94H85V65"
+                  stroke="#FFFFFF"
+                  stroke-width="5.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M52 94V76C52 71.5817 55.5817 68 60 68C64.4183 68 68 71.5817 68 76V94"
+                  stroke="#FB923C"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <h2
+              class="text-4xl md:text-5xl font-extrabold tracking-tight text-white"
+            >
+              <span
+                class="bg-gradient-to-r from-amber-300 via-orange-400 to-amber-500 bg-clip-text text-transparent"
+                >O’Range</span
+              >
+              <span class="font-light text-stone-100">Living</span>
+            </h2>
+
+            <p
+              class="text-[11px] md:text-xs font-semibold uppercase tracking-[0.35em] text-amber-300/90 mt-2"
+            >
+              Modern Multi-Year Home Rental
+            </p>
+
+            <p
+              class="text-stone-300 text-sm md:text-base max-w-xl mx-auto mt-3 leading-relaxed"
+            >
+              Pilih hunian kontrakan impian dengan fleksibilitas masa tinggal
+              <strong>1 hingga 5 tahun</strong>, diskon kontrak jangka panjang,
+              dan konsultasi langsung dengan pemilik.
+            </p>
+
+            <div class="w-full max-w-2xl mt-7 flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                id="searchInput"
+                oninput="renderHouses()"
+                placeholder="Cari kota, daerah, atau nama hunian..."
+                class="flex-1 px-5 py-3.5 rounded-2xl bg-white text-stone-900 placeholder-stone-400 text-sm shadow-lg focus:outline-none focus:ring-2 focus:ring-orange-400"
+              />
+              <a
+                href="https://wa.me/6289528821712?text=Halo%20O%E2%80%99Range%20Living%2C%20saya%20ingin%20tanya%20info%20rumah%20kontrakan%20yang%20tersedia."
+                target="_blank"
+                class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-5 py-3.5 rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 transition"
+              >
+                <span>Chat WA Pemilik</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTER & URUTKAN -->
+        <div
+          class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 mb-6 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              id="filterStatus"
+              onchange="renderHouses()"
+              class="px-3 py-2 border border-stone-300 rounded-xl text-xs sm:text-sm bg-stone-50 focus:outline-none"
+            >
+              <option value="all">Semua Status</option>
+              <option value="Tersedia">Hanya Tersedia</option>
+              <option value="Sudah Dikontrak">Sudah Dikontrak</option>
+            </select>
+
+            <select
+              id="filterBedrooms"
+              onchange="renderHouses()"
+              class="px-3 py-2 border border-stone-300 rounded-xl text-xs sm:text-sm bg-stone-50 focus:outline-none"
+            >
+              <option value="all">Semua Kamar Tidur</option>
+              <option value="2">Min. 2 Kamar Tidur</option>
+              <option value="3">Min. 3 Kamar Tidur</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-stone-500">Urutkan:</span>
+            <select
+              id="sortPrice"
+              onchange="renderHouses()"
+              class="px-3 py-2 border border-stone-300 rounded-xl text-xs sm:text-sm bg-stone-50 focus:outline-none"
+            >
+              <option value="newest">Terbaru</option>
+              <option value="lowest">Harga Termurah</option>
+              <option value="highest">Harga Termahal</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- GRID DAFTAR KONTRAKAN -->
+        <div
+          id="housesGrid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        ></div>
+      </section>
+
+      <!-- TAB 2: FAVORIT SAYA -->
+      <section id="view-favorites" class="hidden">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-stone-900">
+            Hunian Favorit Tersimpan
+          </h2>
+          <p class="text-sm text-stone-500">
+            Daftar kontrakan yang Anda tandai untuk dibandingkan sebelum
+            menyewa.
+          </p>
+        </div>
+        <div
+          id="favoritesGrid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        ></div>
+      </section>
+
+      <!-- TAB 3: DAFTARKAN RUMAH JADI KONTRAKAN -->
+      <section id="view-register" class="hidden max-w-2xl mx-auto">
+        <div
+          class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-200"
+        >
+          <h2 class="text-2xl font-bold text-stone-900 mb-1">
+            Jadikan Rumah Anda Kontrakan
+          </h2>
+          <p class="text-sm text-stone-500 mb-6">
+            Tayangkan properti Anda di <strong>O’Range Living</strong> dengan
+            pilihan durasi kontrak tahunan.
+          </p>
+
+          <form id="addHouseForm" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-1"
+                >Nama / Judul Rumah *</label
+              >
+              <input
+                type="text"
+                name="title"
+                required
+                placeholder="Contoh: Rumah Nyaman Griya Melati"
+                class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Lokasi / Kota *</label
+                >
+                <input
+                  type="text"
+                  name="location"
+                  required
+                  placeholder="Contoh: Beji, Depok"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Harga Sewa per Tahun (IDR) *</label
+                >
+                <input
+                  type="number"
+                  name="pricePerYear"
+                  required
+                  min="100000"
+                  step="1"
+                  placeholder="Contoh: 20000000"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Kamar Tidur</label
+                >
+                <input
+                  type="number"
+                  name="bedrooms"
+                  value="2"
+                  min="1"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Kamar Mandi</label
+                >
+                <input
+                  type="number"
+                  name="bathrooms"
+                  value="1"
+                  min="1"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Luas Tanah/Bangunan</label
+                >
+                <input
+                  type="text"
+                  name="area"
+                  placeholder="72 / 54 m²"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-2"
+                >Fasilitas Unggulan</label
+              >
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                <label
+                  class="flex items-center gap-2 p-2 border border-stone-200 rounded-lg cursor-pointer hover:bg-stone-50"
+                >
+                  <input
+                    type="checkbox"
+                    name="facilities"
+                    value="Carport Mobil"
+                    checked
+                    class="accent-orange-500"
+                  />
+                  Carport Mobil
+                </label>
+                <label
+                  class="flex items-center gap-2 p-2 border border-stone-200 rounded-lg cursor-pointer hover:bg-stone-50"
+                >
+                  <input
+                    type="checkbox"
+                    name="facilities"
+                    value="Bebas Banjir"
+                    checked
+                    class="accent-orange-500"
+                  />
+                  Bebas Banjir
+                </label>
+                <label
+                  class="flex items-center gap-2 p-2 border border-stone-200 rounded-lg cursor-pointer hover:bg-stone-50"
+                >
+                  <input
+                    type="checkbox"
+                    name="facilities"
+                    value="Kitchen Set"
+                    class="accent-orange-500"
+                  />
+                  Kitchen Set
+                </label>
+                <label
+                  class="flex items-center gap-2 p-2 border border-stone-200 rounded-lg cursor-pointer hover:bg-stone-50"
+                >
+                  <input
+                    type="checkbox"
+                    name="facilities"
+                    value="AC Terpasang"
+                    class="accent-orange-500"
+                  />
+                  AC Terpasang
+                </label>
+                <label
+                  class="flex items-center gap-2 p-2 border border-stone-200 rounded-lg cursor-pointer hover:bg-stone-50"
+                >
+                  <input
+                    type="checkbox"
+                    name="facilities"
+                    value="Keamanan 24 Jam"
+                    class="accent-orange-500"
+                  />
+                  Keamanan 24 Jam
+                </label>
+                <label
+                  class="flex items-center gap-2 p-2 border border-stone-200 rounded-lg cursor-pointer hover:bg-stone-50"
+                >
+                  <input
+                    type="checkbox"
+                    name="facilities"
+                    value="Dekat Stasiun/Kampus"
+                    class="accent-orange-500"
+                  />
+                  Dekat Stasiun/Kampus
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-1"
+                >Deskripsi Lengkap Rumah</label
+              >
+              <textarea
+                name="description"
+                rows="3"
+                placeholder="Jelaskan kondisi lingkungan, daya listrik, sumber air, akses jalan, dll."
+                class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >Nama Pemilik *</label
+                >
+                <input
+                  type="text"
+                  name="ownerName"
+                  required
+                  value="Admin O’Range Living"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1"
+                  >No. WhatsApp Pemilik *</label
+                >
+                <input
+                  type="text"
+                  name="ownerPhone"
+                  required
+                  value="089528821712"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-1"
+                >URL Foto Rumah (Opsional)</label
+              >
+              <input
+                type="text"
+                name="image"
+                placeholder="https://... (kosongkan untuk foto rumah otomatis)"
+                class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl shadow transition"
+            >
+              Tayangkan Rumah Kontrakan
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: RIWAYAT KONTRAK -->
+      <section id="view-bookings" class="hidden">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-stone-900">
+            Daftar Kontrak Sewa Aktif
+          </h2>
+          <p class="text-sm text-stone-500">
+            Data pengajuan sewa tahunan yang tersimpan di server O’Range Living.
+          </p>
+        </div>
+        <div id="bookingsList" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 5: LAPOR KENDALA / KERUSAKAN KONTRAKAN -->
+      <section id="view-reports" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Kolom Kiri: Form Buat Laporan -->
+          <div class="lg:col-span-5">
+            <div
+              class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 sticky top-24"
+            >
+              <span
+                class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2.5 py-1 rounded"
+                >Pusat Bantuan Hunian</span
+              >
+              <h2 class="text-xl font-bold text-stone-900 mt-2">
+                Laporkan Masalah Kontrakan
+              </h2>
+              <p class="text-xs text-stone-500 mt-1 mb-5">
+                Atap bocor, saluran air mampet, atau listrik bermasalah? Catat
+                laporan di sini agar segera ditangani pemilik.
+              </p>
+
+              <form id="reportForm" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium mb-1"
+                    >Pilih Unit Rumah Kontrakan *</label
+                  >
+                  <select
+                    id="reportHouseSelect"
+                    name="houseId"
+                    required
+                    class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm bg-white"
+                  ></select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-sm font-medium mb-1"
+                      >Nama Penyewa *</label
+                    >
+                    <input
+                      type="text"
+                      id="reportTenantName"
+                      name="tenantName"
+                      required
+                      placeholder="Nama Anda"
+                      class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium mb-1"
+                      >No. WhatsApp</label
+                    >
+                    <input
+                      type="text"
+                      id="reportTenantPhone"
+                      name="tenantPhone"
+                      placeholder="0812xxxxxxxx"
+                      class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-sm font-medium mb-1"
+                      >Kategori Masalah *</label
+                    >
+                    <select
+                      id="reportCategory"
+                      name="category"
+                      required
+                      class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm bg-white"
+                    >
+                      <option value="Atap / Plafon Bocor">
+                        Atap / Plafon Bocor
+                      </option>
+                      <option value="Saluran Air / Pompa / WC">
+                        Saluran Air / Pompa / WC
+                      </option>
+                      <option value="Instalasi Listrik / Lampu">
+                        Instalasi Listrik / Lampu
+                      </option>
+                      <option value="Pintu / Jendela / Kunci">
+                        Pintu / Jendela / Kunci
+                      </option>
+                      <option value="AC / Water Heater / Fasilitas">
+                        AC / Water Heater / Fasilitas
+                      </option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-1"
+                      >Tingkat Urgensi</label
+                    >
+                    <select
+                      id="reportUrgency"
+                      name="urgency"
+                      class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm bg-white"
+                    >
+                      <option value="Normal">Normal</option>
+                      <option value="Mendesak">Mendesak (1-2 Hari)</option>
+                      <option value="Darurat">Darurat (Hari Ini)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium mb-1"
+                    >Detail Masalah & Bagian Rumah *</label
+                  >
+                  <textarea
+                    id="reportDescription"
+                    name="description"
+                    rows="3"
+                    required
+                    placeholder="Contoh: Atap bagian kamar belakang rembes dan menetes cukup deras saat hujan..."
+                    class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-sm"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl shadow transition"
+                >
+                  Kirim Laporan Kerusakan
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Daftar Tiket Laporan -->
+          <div class="lg:col-span-7">
+            <div class="mb-4 flex items-center justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-stone-900">
+                  Daftar Tiket Laporan
+                </h3>
+                <p class="text-xs text-stone-500">
+                  Pantau status perbaikan atau teruskan langsung ke WhatsApp
+                  pemilik.
+                </p>
+              </div>
+            </div>
+            <div id="reportsList" class="space-y-4"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL DETAIL RUMAH & CHAT PEMILIK -->
+    <div
+      id="detailModal"
+      class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] flex flex-col"
+      >
+        <button
+          onclick="closeDetailModal()"
+          class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/50 text-white hover:bg-black flex items-center justify-center text-lg font-bold"
+        >
+          &times;
+        </button>
+
+        <div class="overflow-y-auto">
+          <img
+            id="detailImage"
+            src=""
+            alt="Foto Rumah"
+            class="w-full h-64 object-cover bg-stone-200"
+          />
+          <div class="p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span
+                id="detailLocation"
+                class="text-xs font-semibold text-orange-600 uppercase tracking-wider"
+                >Lokasi</span
+              >
+              <span
+                id="detailStatus"
+                class="text-xs font-bold px-3 py-1 rounded-full"
+                >Tersedia</span
+              >
+            </div>
+
+            <h3 id="detailTitle" class="text-2xl font-bold text-stone-900 mt-1">
+              Judul Rumah
+            </h3>
+
+            <div
+              class="flex flex-wrap gap-4 text-xs text-stone-600 mt-3 pb-4 border-b border-stone-200"
+            >
+              <span id="detailBed">2 Kamar Tidur</span>
+              <span>&bull;</span>
+              <span id="detailBath">1 Kamar Mandi</span>
+              <span>&bull;</span>
+              <span id="detailArea">72 / 54 m²</span>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-xs font-bold uppercase text-stone-400 mb-2">
+                Fasilitas Hunian
+              </h4>
+              <div id="detailFacilities" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="mt-4">
+              <h4 class="text-xs font-bold uppercase text-stone-400 mb-1">
+                Deskripsi Properti
+              </h4>
+              <p
+                id="detailDescription"
+                class="text-sm text-stone-700 leading-relaxed"
+              ></p>
+            </div>
+
+            <div
+              class="mt-5 p-4 rounded-2xl bg-stone-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3"
+            >
+              <div>
+                <p class="text-xs text-stone-500">Pemilik / Pengelola</p>
+                <p id="detailOwner" class="font-bold text-stone-900 text-sm">
+                  Admin O’Range Living
+                </p>
+                <p id="detailPhone" class="text-xs text-stone-600">
+                  +62 895-2882-1712
+                </p>
+              </div>
+              <a
+                id="detailWaBtn"
+                href="#"
+                target="_blank"
+                class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm text-center transition"
+              >
+                Chat WhatsApp Pemilik
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="p-4 border-t border-stone-200 bg-stone-50 flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
+          <div>
+            <span id="detailPrice" class="text-xl font-extrabold text-stone-900"
+              >IDR 0</span
+            >
+            <span class="text-xs text-stone-500">/ tahun</span>
+          </div>
+          <button
+            id="detailRentBtn"
+            class="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition"
+          >
+            Pilih Durasi & Ajukan Kontrak
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PILIH BERAPA TAHUN INGIN TINGGAL -->
+    <div
+      id="rentModal"
+      class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto"
+      >
+        <button
+          onclick="closeRentModal()"
+          class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 text-2xl font-bold"
+        >
+          &times;
+        </button>
+
+        <span
+          class="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100 px-2.5 py-1 rounded"
+          >Pengajuan Kontrak Tahunan</span
+        >
+        <h3 id="modalHouseTitle" class="text-xl font-bold mt-2 text-stone-900">
+          Judul Rumah
+        </h3>
+        <p id="modalHouseLocation" class="text-xs text-stone-500 mb-4">
+          Lokasi
+        </p>
+
+        <form id="rentForm" class="space-y-4">
+          <input type="hidden" id="modalHouseId" />
+
+          <div>
+            <label class="block text-sm font-semibold text-stone-800 mb-2"
+              >Berapa Tahun Ingin Tinggal?</label
+            >
+            <div class="grid grid-cols-5 gap-2">
+              <button
+                type="button"
+                data-year="1"
+                onclick="selectYear(1)"
+                class="year-btn border-2 border-orange-500 bg-orange-50 text-orange-950 rounded-xl py-2.5 text-center transition"
+              >
+                <div class="font-bold text-sm">1 Thn</div>
+                <div class="text-[10px] text-stone-500">Normal</div>
+              </button>
+              <button
+                type="button"
+                data-year="2"
+                onclick="selectYear(2)"
+                class="year-btn border border-stone-300 rounded-xl py-2.5 text-center transition"
+              >
+                <div class="font-bold text-sm">2 Thn</div>
+                <div class="text-[10px] text-emerald-600 font-bold">-5%</div>
+              </button>
+              <button
+                type="button"
+                data-year="3"
+                onclick="selectYear(3)"
+                class="year-btn border border-stone-300 rounded-xl py-2.5 text-center transition"
+              >
+                <div class="font-bold text-sm">3 Thn</div>
+                <div class="text-[10px] text-emerald-600 font-bold">-8%</div>
+              </button>
+              <button
+                type="button"
+                data-year="4"
+                onclick="selectYear(4)"
+                class="year-btn border border-stone-300 rounded-xl py-2.5 text-center transition"
+              >
+                <div class="font-bold text-sm">4 Thn</div>
+                <div class="text-[10px] text-emerald-600 font-bold">-12%</div>
+              </button>
+              <button
+                type="button"
+                data-year="5"
+                onclick="selectYear(5)"
+                class="year-btn border border-stone-300 rounded-xl py-2.5 text-center transition"
+              >
+                <div class="font-bold text-sm">5 Thn</div>
+                <div class="text-[10px] text-emerald-600 font-bold">-12%</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-stone-100 p-4 rounded-2xl space-y-1.5 text-sm">
+            <div class="flex justify-between">
+              <span class="text-stone-600">Harga dasar per tahun:</span>
+              <span id="calcBasePrice" class="font-medium">IDR 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-600">Durasi kontrak:</span>
+              <span id="calcDuration" class="font-medium">1 Tahun</span>
+            </div>
+            <div class="flex justify-between text-emerald-700 font-medium">
+              <span>Diskon kontrak multi-tahun:</span>
+              <span id="calcDiscount">- IDR 0</span>
+            </div>
+            <div
+              class="border-t border-stone-300 pt-2 mt-2 flex justify-between font-bold text-base text-stone-900"
+            >
+              <span>Total Biaya Kontrak:</span>
+              <span id="calcTotalPrice">IDR 0</span>
+            </div>
+            <div class="flex justify-between text-xs text-stone-500 pt-0.5">
+              <span>Setara biaya per bulan:</span>
+              <span id="calcMonthlyEquiv" class="font-semibold text-stone-700"
+                >IDR 0 / bln</span
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-medium mb-1"
+                >Nama Penyewa *</label
+              >
+              <input
+                type="text"
+                id="tenantName"
+                required
+                placeholder="Nama lengkap"
+                class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1"
+                >No. WhatsApp Anda *</label
+              >
+              <input
+                type="text"
+                id="tenantPhone"
+                required
+                placeholder="0812xxxxxxxx"
+                class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1"
+              >Tanggal Mulai Menempati *</label
+            >
+            <input
+              type="date"
+              id="startDate"
+              required
+              onchange="updateCalculation()"
+              class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm"
+            />
+            <p
+              id="endDateInfo"
+              class="text-xs text-emerald-700 font-medium mt-1"
+            ></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <a
+              id="modalWaConsultBtn"
+              href="#"
+              target="_blank"
+              class="sm:w-1/2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm text-center transition"
+            >
+              Tanya Dulu via WA
+            </a>
+            <button
+              type="submit"
+              class="sm:w-1/2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl text-sm transition"
+            >
+              Konfirmasi Kontrak
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOMBOL WHATSAPP MENGAMBANG -->
+    <a
+      href="https://wa.me/6289528821712?text=Halo%20Pemilik%20O%E2%80%99Range%20Living%2C%20saya%20ingin%20bertanya%20seputar%20kontrakan%20rumah."
+      target="_blank"
+      title="Chat WhatsApp Pemilik (+62 895-2882-1712)"
+      class="fixed bottom-5 right-5 z-40 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-2.5 transition-transform hover:scale-105 border-2 border-white"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-lime-300 animate-ping"></span>
+      <span class="text-xs sm:text-sm font-bold">Chat WA Pemilik</span>
+    </a>
+
+    <script src="app.js"></script>
+  </body>
+</html>

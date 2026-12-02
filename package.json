@@ -1,0 +1,12 @@
+{
+  "name": "orange-living",
+  "version": "2.1.0",
+  "description": "Platform Sewa Rumah Kontrakan Multi-Tahun - O’Range Living",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
